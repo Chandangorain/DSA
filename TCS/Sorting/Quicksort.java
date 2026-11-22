@@ -1,8 +1,7 @@
 package Sorting;
-
+import java.util.*;
 public class Quicksort {
     // partition function 
-
     public static int partition(int[]arr,int low,int high){
         int pivot=arr[high];
         int i=low-1;
@@ -20,7 +19,7 @@ public class Quicksort {
         return i+1;
     }
     public static void quicksort(int[]arr,int low,int high){
-
+        
         if(low<high){
             int pivotidx=partition(arr,low,high);
             quicksort(arr,low,pivotidx-1);  //sort left part
