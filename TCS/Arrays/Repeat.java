@@ -18,7 +18,7 @@ public class Repeat
             int count=0;
             for(int j=0;j<n;j++){
                 if(nums[j]==i){
-                    count++;
+                    count++; 
                 }
                 
             }
