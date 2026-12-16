@@ -2,27 +2,35 @@
 //[15,-2,2,-8,1,7,10,23]   =>5(-2,2,-8,1,7)
 
 import java.util.*;
-public class largestsubarray {
-     public static void main(String[]args){
-        Scanner sc=new Scanner(System.in);
-        int n=sc.nextInt();
-        int []arr=new int[n]; //create new arr of size n
-        for(int i=0;i<n;i++){ //input arr elemnts
-            arr[i]=sc.nextInt();
-        }
+class largestsubarray{ 
+    public int maxLen(int[] arr) {
 
-        HashMap<Integer,Integer>map=new HashMap<>();
-        int sum=0;
-        int len=0;
-        for(int j=0;j<n;j++){
-            sum+=arr[j];  //sum of subarrays
-            if(map.containsKey(sum)){   //if sum exits then calc the len=(j-i)=>max(len,j-i)
-                len=Math.max(len,j-map.get(sum)); //here i=map.get(sum)
-            }else{
-                map.put(sum, j);  //if doesn't exist then store it in map
+        int n = arr.length;
+        int maxLen = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            int sum = 0;
+
+            for (int j = i; j < n; j++) {
+
+                sum += arr[j];
+
+                if (sum == 0) {
+
+                    int len = j - i + 1;
+
+                    maxLen = Math.max(maxLen, len);
+                }
             }
         }
-        System.out.println("longest array:"+len);
-        sc.close();
-     }
+
+        return maxLen;
+    }
+    public static void main(String[] args) {
+        largestsubarray solution = new largestsubarray();
+        int[] arr = {15, -2, 2, -8, 1, 7, 10, 23}; // Example input
+        int result = solution.maxLen(arr);
+        System.out.println(result); // Output: 5
+    }
 }
